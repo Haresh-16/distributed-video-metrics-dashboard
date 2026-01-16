@@ -38,4 +38,13 @@ Note: many sites block automation; use sites you have permission to crawl.
 
 ## Architecture
 
-Collector  Kafka topic (`video_events`)  Django consumer  SQLite  REST metrics endpoints  React/D3 dashboard.
+### Data flow
+
+`collector` → Kafka topic (`video_events`) → `api-consumer` (Django management command) → SQLite → `api` (DRF endpoints) → `dashboard` (React/D3).
+
+### Runtime (Docker Compose)
+
+- `api`: runs the Django web server on port 8000.
+- `api-consumer`: runs the Kafka consumer that ingests events into the database.
+- `collector`: produces events (mock by default; optional Puppeteer crawl).
+- `dashboard`: polls the API and renders charts on port 5173.
