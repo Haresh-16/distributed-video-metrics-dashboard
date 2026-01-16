@@ -1,0 +1,14 @@
+{
+  "name": "collector",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "kafkajs": "^2.2.4",
+    "pino": "^9.0.0",
+    "puppeteer": "^23.5.1"
+  }
+}
